@@ -25,7 +25,7 @@ interface FeedbackItem {
   user_email: string;
   uid: string;
   content: string;
-  created_at: any;
+  created_at?: { seconds?: number } | null;
   status: "new" | "reviewed";
 }
 
@@ -60,7 +60,7 @@ export default function FeedbackAdminPage() {
         status: item.status === "new" ? "reviewed" : "new",
       });
       toast.success("Feedback status updated");
-    } catch (error) {
+    } catch {
       toast.error("Failed to update status");
     }
   };
@@ -69,7 +69,7 @@ export default function FeedbackAdminPage() {
     try {
       await deleteDoc(doc(db, "feedback", id));
       toast.success("Feedback removed");
-    } catch (error) {
+    } catch {
       toast.error("Failed to remove feedback");
     }
   };
@@ -162,7 +162,7 @@ export default function FeedbackAdminPage() {
                   </CardHeader>
                   <CardContent className="pt-2 pb-6">
                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-sm font-medium leading-relaxed italic text-slate-600 dark:text-slate-300">
-                      "{item.content}"
+                      &quot;{item.content}&quot;
                     </div>
                   </CardContent>
                 </Card>

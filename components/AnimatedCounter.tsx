@@ -4,17 +4,11 @@ import { useEffect, useState } from 'react'
 import { animate } from 'framer-motion'
 
 export function AnimatedCounter({ value }: { value: number }) {
+  const isStatic = process.env.NODE_ENV === 'test' || process.env.NEXT_PUBLIC_CI === 'true'
   const [displayValue, setDisplayValue] = useState(0)
 
   useEffect(() => {
-    // Immediate return for tests
-    if (process.env.NODE_ENV === 'test' || process.env.NEXT_PUBLIC_CI === 'true') {
-      setDisplayValue(value)
-      return
-    }
-
-    // Reset to 0 when value changes or component mounts
-    setDisplayValue(0)
+    if (isStatic) return
 
     const controls = animate(0, value, {
       duration: 1.5,
@@ -24,7 +18,7 @@ export function AnimatedCounter({ value }: { value: number }) {
     })
 
     return () => controls.stop()
-  }, [value])
+  }, [value, isStatic])
 
-  return <span>{displayValue}</span>
+  return <span>{isStatic ? value : displayValue}</span>
 }

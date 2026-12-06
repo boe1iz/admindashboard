@@ -40,7 +40,7 @@ function getEmbedUrl(url: string) {
     }
 
     return url;
-  } catch (e) {
+  } catch {
     return url;
   }
 }

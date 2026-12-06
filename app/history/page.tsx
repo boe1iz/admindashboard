@@ -12,20 +12,19 @@ import {
   doc,
 } from "firebase/firestore";
 import { useAuth } from "@/components/AuthProvider";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { History, Calendar, Trophy, Trash2, ArrowLeft, Activity, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
 
 interface HistoryItem {
   id: string;
   workout_title: string;
   user_email: string;
   uid: string;
-  completed_at: any;
+  completed_at?: { seconds?: number } | null;
 }
 
 export default function HistoryPage() {
@@ -69,7 +68,7 @@ export default function HistoryPage() {
     try {
       await deleteDoc(doc(db, "training_history", id));
       toast.success("Record purged from history");
-    } catch (error) {
+    } catch {
       toast.error("Failed to purge record");
     }
   };

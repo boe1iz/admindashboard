@@ -3,8 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { WorkoutCard } from '../app/programs/[id]/page'
 import React from 'react'
 import { useAuth } from '@/components/AuthProvider'
-import { db } from '@/lib/firebase'
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
+import { addDoc } from 'firebase/firestore'
 
 // Mock Auth
 vi.mock('@/components/AuthProvider', () => ({

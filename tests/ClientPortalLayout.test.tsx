@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import RootLayout from '../app/layout'
 import React from 'react'
 import { useAuth } from '@/components/AuthProvider'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 
 // Mock components used in layout
 vi.mock('@/components/Sidebar', () => ({

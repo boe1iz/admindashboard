@@ -3,9 +3,8 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/components/AuthProvider'
-import { auth, db } from '@/lib/firebase'
-import { signInWithEmailAndPassword, signOut, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail } from 'firebase/auth'
-import { doc, getDoc } from 'firebase/firestore'
+import { auth } from '@/lib/firebase'
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail } from 'firebase/auth'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -58,15 +57,16 @@ export default function LoginPage() {
       
       await refreshAuth()
       
-    } catch (err: any) {
+    } catch (err: unknown) {
       document.cookie = "tab_auth_granted=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT"
       console.error(err)
+      const code = typeof err === "object" && err !== null && "code" in err ? String((err as { code?: unknown }).code) : ""
       let message = "Authentication failed. Please try again."
-      if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+      if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
         message = "Invalid email or password."
-      } else if (err.code === 'auth/email-already-in-use') {
+      } else if (code === 'auth/email-already-in-use') {
         message = "This email is already registered."
-      } else if (err.code === 'auth/weak-password') {
+      } else if (code === 'auth/weak-password') {
         message = "Password should be at least 6 characters."
       }
       setError(message)
@@ -114,7 +114,7 @@ export default function LoginPage() {
             <div className="space-y-4">
               {isForgot && (
                 <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest text-center px-4 leading-relaxed">
-                  Enter your email address and we'll send you a link to reset your secure credentials.
+                  Enter your email address and we&apos;ll send you a link to reset your secure credentials.
                 </p>
               )}
               

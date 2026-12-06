@@ -1,10 +1,10 @@
-import { render, screen, waitFor } from '@testing-library/react'
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { AuthProvider, useAuth } from '../components/AuthProvider'
+import { render, waitFor } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { AuthProvider } from '../components/AuthProvider'
 import LoginPage from '../app/login/page.tsx'
 import React from 'react'
 import { onAuthStateChanged, signInWithEmailAndPassword } from 'firebase/auth'
-import { getDoc, doc } from 'firebase/firestore'
+import { getDoc } from 'firebase/firestore'
 import { useRouter, usePathname } from 'next/navigation'
 
 // We need to mock AuthGuard as well or at least the parts it uses

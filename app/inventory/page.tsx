@@ -35,18 +35,24 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
 
+type CreatedAt = { seconds?: number } | string | number | Date | null | undefined;
+
 interface Equipment {
   id: string;
   name: string;
   is_active: boolean;
-  createdAt: any;
+  createdAt: CreatedAt;
 }
 
-function formatDate(createdAt: any): string {
+function formatDate(createdAt: CreatedAt): string {
   if (!createdAt) return "—";
-  const date = createdAt.seconds
-    ? new Date(createdAt.seconds * 1000)
-    : new Date(createdAt);
+  let date: Date;
+  if (typeof createdAt === "object" && !(createdAt instanceof Date)) {
+    if (!createdAt.seconds) return "—";
+    date = new Date(createdAt.seconds * 1000);
+  } else {
+    date = new Date(createdAt);
+  }
   return date.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",

@@ -1,7 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { useEquipment } from '../hooks/useEquipment'
-import { collection, onSnapshot } from 'firebase/firestore'
 
 vi.mock('firebase/firestore', () => ({
   collection: vi.fn(),

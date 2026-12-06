@@ -16,7 +16,6 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Card,
-  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -245,12 +244,11 @@ export default function ProgramsPage() {
   const { user, isAdmin, isClient } = useAuth();
 
   useEffect(() => {
-    let unsubscribePrograms: () => void;
-    let unsubscribeAssignments: () => void;
+    let unsubscribeAssignments: (() => void) | undefined;
 
     // Fetch Programs
     const qPrograms = query(collection(db, "programs"));
-    unsubscribePrograms = onSnapshot(
+    const unsubscribePrograms = onSnapshot(
       qPrograms,
       (snapshot) => {
         const programsData = snapshot.docs.map((doc) => ({

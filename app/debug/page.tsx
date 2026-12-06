@@ -4,21 +4,40 @@ import { useState, useEffect } from 'react'
 import { db } from '@/lib/firebase'
 import { collection, getDocs, limit, query } from 'firebase/firestore'
 
+type NestedCollection = {
+  name: string
+  count: number
+  sample: unknown
+}
+
+type DayCollection = NestedCollection & {
+  nested: NestedCollection[]
+}
+
+type DiagnosisRecord = {
+  name?: string
+  programId?: string
+  count?: number
+  samples?: unknown
+  subCollections?: DayCollection[]
+}
+
 export default function DebugPage() {
-  const [results, setResults] = useState<any[]>([])
+  const [results, setResults] = useState<DiagnosisRecord[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     async function diagnose() {
-      const report: any[] = []
+      const report: DiagnosisRecord[] = []
       try {
         const progSnap = await getDocs(query(collection(db, 'programs'), limit(2)))
         for (const progDoc of progSnap.docs) {
           const progData = progDoc.data()
-          const dayResults: any = { 
+          const subCollections: DayCollection[] = []
+          const dayResults: DiagnosisRecord = { 
             programId: progDoc.id, 
-            name: progData.name,
-            subCollections: [] 
+            name: typeof progData.name === 'string' ? progData.name : undefined,
+            subCollections,
           }
 
           const possibleSubs = ['days', 'Days']
@@ -28,7 +47,7 @@ export default function DebugPage() {
               const dayDoc = subSnap.docs[0]
               const dayData = dayDoc.data()
               
-              const dayInfo: any = {
+              const dayInfo: DayCollection = {
                 name: sub,
                 count: subSnap.size,
                 sample: dayData,
@@ -46,14 +65,14 @@ export default function DebugPage() {
                   })
                 }
               }
-              dayResults.subCollections.push(dayInfo)
+              subCollections.push(dayInfo)
             }
           }
           report.push(dayResults)
         }
 
         const assSnap = await getDocs(query(collection(db, 'assignments'), limit(5)))
-        const assResults: any = { 
+        const assResults: DiagnosisRecord = { 
           name: 'Recent Assignments',
           count: assSnap.size,
           samples: assSnap.docs.map(d => ({ 
@@ -65,7 +84,7 @@ export default function DebugPage() {
         report.push(assResults)
 
         setResults(report)
-      } catch (e: any) {
+      } catch (e: unknown) {
         console.error(e)
       } finally {
         setLoading(false)
@@ -85,14 +104,14 @@ export default function DebugPage() {
           {res.samples ? (
              <pre className="mt-2 text-slate-500 dark:text-slate-400 overflow-x-auto">{JSON.stringify(res.samples, null, 2)}</pre>
           ) : (
-            res.subCollections.length === 0 ? (
+            (res.subCollections ?? []).length === 0 ? (
               <p className="text-red-500 mt-2 font-bold">No sub-collections found.</p>
             ) : (
-              res.subCollections.map((sub: any, j: number) => (
+              (res.subCollections ?? []).map((sub, j) => (
                 <div key={j} className="mt-4 ml-4">
                   <p className="text-primary dark:text-blue-400 font-black uppercase underline">Sub-collection: {sub.name} ({sub.count} docs)</p>
                   <pre className="mt-2 text-slate-500 dark:text-slate-400 overflow-x-auto">{JSON.stringify(sub.sample, null, 2)}</pre>
-                  {sub.nested.map((nes: any, k: number) => (
+                  {sub.nested.map((nes, k) => (
                     <div key={k} className="mt-4 ml-8 border-l-2 border-slate-100 dark:border-slate-800 pl-4">
                       <p className="text-blue-400 dark:text-blue-300 font-black uppercase underline">Nested Sub-collection: {nes.name} ({nes.count} docs)</p>
                       <pre className="mt-2 text-slate-400 dark:text-slate-500 overflow-x-auto">{JSON.stringify(nes.sample, null, 2)}</pre>

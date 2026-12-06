@@ -4,8 +4,7 @@ import ProgramsPage from '../app/programs/page'
 import ProgramDetailPage from '../app/programs/[id]/page'
 import React, { Suspense } from 'react'
 import { useAuth } from '@/components/AuthProvider'
-import { db } from '@/lib/firebase'
-import { onSnapshot, collection, doc, getDoc } from 'firebase/firestore'
+import { onSnapshot, getDoc } from 'firebase/firestore'
 
 // Mock Auth
 vi.mock('@/components/AuthProvider', () => ({

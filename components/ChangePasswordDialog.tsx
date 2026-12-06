@@ -49,13 +49,15 @@ export function ChangePasswordDialog() {
       } else {
         toast.error("User not found. Please login again.")
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(error)
+      const code = typeof error === "object" && error !== null && "code" in error ? String((error as { code?: unknown }).code) : ""
+      const message = typeof error === "object" && error !== null && "message" in error ? String((error as { message?: unknown }).message) : ""
       // Firebase might require re-authentication for sensitive operations
-      if (error.code === 'auth/requires-recent-login') {
+      if (code === 'auth/requires-recent-login') {
         toast.error("Security timeout. Please logout and login again to change password.")
       } else {
-        toast.error(error.message || "Failed to update password")
+        toast.error(message || "Failed to update password")
       }
     } finally {
       setLoading(false)
