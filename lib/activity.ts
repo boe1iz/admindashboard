@@ -7,7 +7,7 @@ export interface ActivityLog {
   type: ActivityType
   client_name: string
   program_name?: string
-  timestamp: any
+  timestamp: unknown
 }
 
 export async function logActivity(activity: Omit<ActivityLog, 'timestamp'>) {

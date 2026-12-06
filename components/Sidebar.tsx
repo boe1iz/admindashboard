@@ -14,7 +14,7 @@ import {
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { AuthProvider, useAuth } from "@/components/AuthProvider";
+import { useAuth } from "@/components/AuthProvider";
 import { auth } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
 import { LogOut, User } from "lucide-react";
@@ -40,10 +40,8 @@ export function Sidebar() {
     // Using a dynamic import inside useEffect is safer for build-time generated files.
     import("@/lib/version.json")
       .then((mod) => {
-        if (mod.default && mod.default.commitId) {
-          setVersion(mod.default);
-        } else if (mod.commitId) {
-          setVersion(mod as any);
+        if (mod.default?.commitId) {
+          setVersion({ commitId: mod.default.commitId });
         }
       })
       .catch(() => {

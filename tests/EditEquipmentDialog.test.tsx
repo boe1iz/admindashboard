@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { EditEquipmentDialog } from '@/components/EditEquipmentDialog'
-import { updateDoc, doc } from 'firebase/firestore'
+import { updateDoc } from 'firebase/firestore'
 
 // Mock firebase
 vi.mock('@/lib/firebase', () => ({

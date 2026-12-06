@@ -2,8 +2,6 @@ import { render, screen, waitFor, act, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import ProgramDetailPage from '@/app/programs/[id]/page'
 import React from 'react'
-import { db } from '@/lib/firebase'
-import { getDocs, deleteDoc } from 'firebase/firestore'
 import { toast } from 'sonner'
 
 // Mock firebase
@@ -141,7 +139,7 @@ describe('Day Deletion Guard Logic', () => {
 
   it('prevents deletion if local state has workouts, without needing fresh query', async () => {
     // We need to change the mock for this specific test
-    const { onSnapshot: mockedOnSnapshot, getDocs: mockedGetDocs, deleteDoc: mockedDeleteDoc } = await import('firebase/firestore')
+    const { onSnapshot: mockedOnSnapshot, deleteDoc: mockedDeleteDoc } = await import('firebase/firestore')
     
     // Override onSnapshot for this test to return workouts
     // Override onSnapshot for this test to return workouts

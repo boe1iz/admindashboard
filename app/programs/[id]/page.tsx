@@ -299,13 +299,14 @@ function DaySection({
 }) {
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [seenTrigger, setSeenTrigger] = useState(globalTrigger);
   const { isAdmin } = useAuth();
 
-  // Listen to global triggers
-  useEffect(() => {
+  if (globalTrigger !== seenTrigger) {
+    setSeenTrigger(globalTrigger);
     if (globalTrigger === "expand") setIsExpanded(true);
     if (globalTrigger === "collapse") setIsExpanded(false);
-  }, [globalTrigger]);
+  }
 
   useEffect(() => {
     const q = query(
@@ -504,9 +505,9 @@ function DaySection({
 export default function ProgramDetailPage({
   params,
 }: {
-  params: Promise<{ id: string }> | { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const { id } = use(params as any) as { id: string };
+  const { id } = use(params);
   const [program, setProgram] = useState<Program | null>(null);
   const [days, setDays] = useState<Day[]>([]);
   const [loading, setLoading] = useState(true);
@@ -556,7 +557,7 @@ export default function ProgramDetailPage({
         day_number: nextNumber,
       });
       toast.success("New day added");
-    } catch (error) {
+    } catch {
       toast.error("Failed to add day");
     }
   };

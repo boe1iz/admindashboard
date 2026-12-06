@@ -1,8 +1,6 @@
 import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
-import ClientsPage from '@/app/clients/page'
-// @ts-ignore - Internal component test
-import { ClientCard } from '@/app/clients/page'
+import ClientsPage, { ClientCard } from '@/app/clients/page'
 import { updateDoc, doc, onSnapshot } from 'firebase/firestore'
 
 // Mock firebase

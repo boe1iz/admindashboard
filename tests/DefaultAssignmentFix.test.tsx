@@ -3,7 +3,7 @@ import { render, waitFor } from '@testing-library/react'
 import { AuthProvider } from '../components/AuthProvider'
 import React from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
-import { getDoc, setDoc, addDoc, collection } from 'firebase/firestore'
+import { getDoc, setDoc, addDoc } from 'firebase/firestore'
 
 // Mock firebase/auth
 vi.mock('firebase/auth', () => ({
@@ -65,7 +65,7 @@ describe('Strict Assignment Verification', () => {
       return () => {}
     })
 
-    vi.mocked(getDoc).mockImplementation(async (docRef: any) => {
+    vi.mocked(getDoc).mockImplementation(async () => {
       return { exists: () => false } as any
     })
 

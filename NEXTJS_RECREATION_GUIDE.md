@@ -83,21 +83,6 @@ The app uses **Firebase** for a serverless, real-time experience.
 *   **Icons**: Lucide-react (replaces Ionicons for a cleaner web feel).
 *   **Database**: `firebase` SDK.
 *   **Animations**: Framer Motion (for modal transitions and tab switching).
-### 🛠️ Technical firebaseConfig (use .env file all the enviornmental settings)
-    // Import the functions you need from the SDKs you need
-    import { initializeApp } from "firebase/app";
-    // TODO: Add SDKs for Firebase products that you want to use
-    // https://firebase.google.com/docs/web/setup#available-libraries
+### Firebase configuration
 
-    // Your web app's Firebase configuration
-    const firebaseConfig = {
-    apiKey: "AIzaSyDyCMNLyFkt80XPc3JwESmt7Ky_3q21ZZA",
-    authDomain: "concept-b1a50.firebaseapp.com",
-    projectId: "concept-b1a50",
-    storageBucket: "concept-b1a50.firebasestorage.app",
-    messagingSenderId: "334581166304",
-    appId: "1:334581166304:web:7b9336d5a51bd5b03e6085"
-    };
-
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
+Firebase web config is loaded from environment variables in `lib/firebase.ts`. Copy `.env.example` to `.env.local` and fill in the values from the Firebase console. Do not commit real keys. The variable names are listed in `.env.example`.

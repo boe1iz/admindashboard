@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { User, Mail, Shield, ArrowLeft, Loader2, LogOut } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { auth, db } from "@/lib/firebase";
 import { updateProfile } from "firebase/auth";
@@ -17,21 +17,22 @@ import { ChangePasswordDialog } from "@/components/ChangePasswordDialog";
 
 export default function ProfilePage() {
   const { user, isAdmin, loading: authLoading } = useAuth();
-  const [name, setName] = useState("");
+  const displayName = user?.displayName;
+  const [name, setName] = useState(displayName ?? "");
+  const [seenDisplayName, setSeenDisplayName] = useState(displayName);
   const [updating, setUpdating] = useState(false);
   const router = useRouter();
 
-  useEffect(() => {
-    if (user?.displayName) {
-      setName(user.displayName);
-    }
-  }, [user]);
+  if (displayName && displayName !== seenDisplayName) {
+    setSeenDisplayName(displayName);
+    setName(displayName);
+  }
 
   const handleLogout = async () => {
     try {
       await signOut(auth);
       toast.success("Session terminated safely");
-    } catch (error) {
+    } catch {
       toast.error("Failed to terminate session");
     }
   };
@@ -49,7 +50,7 @@ export default function ProfilePage() {
         updated_at: serverTimestamp()
       });
       toast.success("Profile synchronized successfully");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(error);
       toast.error("Failed to sync profile updates");
     } finally {

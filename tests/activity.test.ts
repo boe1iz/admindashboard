@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { logActivity } from '@/lib/activity'
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
+import { addDoc, collection } from 'firebase/firestore'
 
 // Mock firebase/firestore
 vi.mock('firebase/firestore', () => ({

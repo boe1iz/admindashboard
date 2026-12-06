@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { db } from '@/lib/firebase'
 import { doc, updateDoc, serverTimestamp } from 'firebase/firestore'
 import { Button } from '@/components/ui/button'
@@ -33,10 +33,12 @@ export function EditEquipmentDialog({
 }) {
   const [loading, setLoading] = useState(false)
   const [name, setName] = useState(equipment.name)
+  const [seenSource, setSeenSource] = useState({ name: equipment.name, open })
 
-  useEffect(() => {
+  if (equipment.name !== seenSource.name || open !== seenSource.open) {
+    setSeenSource({ name: equipment.name, open })
     setName(equipment.name)
-  }, [equipment.name, open])
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
